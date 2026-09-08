@@ -106,18 +106,22 @@ export const LEARNING_MODES = [
     id: 'ONE_ON_ONE',
     title: 'Birebir Yüz Yüze Özel Ders',
     description: 'Öğretmenin evinde veya öğrencinin kendi çalışma ortamında %100 bireysel odaklanma.',
-    icon: 'user'
+    icon: 'user',
+    available: true
   },
   {
     id: 'ONLINE',
     title: 'Online Canlı İnteraktif Ders',
     description: 'Grafik tablet, zengin dijital materyaller ve ekran paylaşımlı yüksek verimli seanslar.',
-    icon: 'video'
+    icon: 'video',
+    available: true
   },
   {
     id: 'BOUTIQUE_PAIR',
     title: '2 Kişilik Butik Akran Grubu',
     description: 'Seviyesi denk 2 öğrencinin tatlı bir rekabet ve motivasyonla birlikte öğrendiği format.',
-    icon: 'users'
+    icon: 'users',
+    available: false,
+    badge: 'Kontenjan Dolu / İnaktif'
   }
 ];

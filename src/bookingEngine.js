@@ -82,6 +82,9 @@ export function processLessonBooking(input) {
   const grade = GRADE_LEVELS.find(g => g.id === input.gradeId) || GRADE_LEVELS[1];
   const subject = SUBJECT_PACKAGES.find(s => s.id === input.subjectId) || SUBJECT_PACKAGES[0];
   const mode = LEARNING_MODES.find(m => m.id === input.modeId) || LEARNING_MODES[0];
+  if (mode && mode.available === false) {
+    throw new Error('Seçilen ders modeli şu an kontenjan doluluğu nedeniyle inaktiftir.');
+  }
 
   // Pedagogical recommendation calculation based on grade & subject
   let weeklyFrequency = 'Haftada 2 Seans (Önerilen)';

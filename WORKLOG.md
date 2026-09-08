@@ -38,3 +38,20 @@
   - Canlı Vercel: `https://perihan-ocguder.vercel.app` (HTTP 200 OK, güvenlik başlıkları aktif).
   - GitHub: Senkronize ve CI/CD bağlı.
 - **Sıradaki Adımlar**: Veli referans videoları ve Perihan Hoca'nın sınıf içi materyal fotoğraflarının eklenmesi.
+
+### [2026-09-08 18:35] İletişim Numarası Güncellendi ve Akran Grubu İnaktif Edildi
+- **Görev ve Amaç**: Perihan Hoca'nın iletişim numarasının `0505 537 75 04` olarak güncellenmesi ve ders modelleri arasındaki "2 Kişilik Butik Akran Grubu" seçiminin inaktif (kontenjan dolu / kapalı) hâle getirilmesi.
+- **Teknik Kararlar ve Mimarî**:
+  1. `src/whatsappTeacher.js`: `TEACHER_PHONE_RAW = '905055377504'` ve `TEACHER_PHONE_DISPLAY = '0505 537 75 04'` yapıldı.
+  2. `src/curriculumData.js`: `BOUTIQUE_PAIR` modeline `available: false` ve `badge: 'Kontenjan Dolu / İnaktif'` eklendi.
+  3. `src/bookingEngine.js`: İnaktif ders modeli seçilmeye çalışıldığında hata fırlatan koruyucu doğrulama eklendi.
+  4. `index.html` ve `assets/app.js`: Tüm üst bilgi, alt bilgi, doğrudan arama ve kayan WhatsApp butonları yeni numaraya bağlandı; ders seçim sihirbazında ve model kartlarında akran grubu seçimi inaktif/devre dışı bırakıldı.
+  5. `legal/kvkk.html`: Veri sorumlusu iletişim numarası güncellendi.
+  6. `tests/`: 11/11 birim testi eklendi ve %100 başarılı oldu.
+- **Etkilenen Dosyalar**:
+  - `src/whatsappTeacher.js`, `src/curriculumData.js`, `src/bookingEngine.js`
+  - `index.html`, `assets/app.js`, `legal/kvkk.html`
+  - `public/` (build ile senkronize edildi)
+  - `tests/booking.test.js`, `tests/curriculum.test.js`, `tests/whatsapp.test.js`
+  - `/Users/umut/ai-context/projeler/perihan-ocguder.md`
+- **Mevcut Durum**: 11/11 test başarılı, `public/` derlendi, git commit & push için hazır.

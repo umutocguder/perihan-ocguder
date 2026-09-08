@@ -4,9 +4,9 @@
  * Licensed under 11 Hopem Software Proprietary License.
  */
 
-// Teacher direct WhatsApp contact number (default family contact line)
-export const TEACHER_PHONE_RAW = '905354031363';
-export const TEACHER_PHONE_DISPLAY = '0535 403 13 63';
+// Teacher direct WhatsApp contact number
+export const TEACHER_PHONE_RAW = '905055377504';
+export const TEACHER_PHONE_DISPLAY = '0505 537 75 04';
 
 /**
  * Builds a direct WhatsApp introductory booking message to Perihan Teacher.

@@ -81,3 +81,16 @@ test('Validation fails on missing required student or parent data', () => {
     });
   }, /geçerli bir cep telefonu/);
 });
+
+test('Validation fails on selecting inactive learning mode', () => {
+  assert.throws(() => {
+    processLessonBooking({
+      studentName: 'Ali Demir',
+      parentName: 'Ayşe Demir',
+      parentPhone: '0505 537 75 04',
+      gradeId: 'GRADE_2',
+      subjectId: 'MATEMATIK',
+      modeId: 'BOUTIQUE_PAIR'
+    });
+  }, /kontenjan doluluğu nedeniyle inaktiftir/);
+});

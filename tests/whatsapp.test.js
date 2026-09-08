@@ -31,5 +31,7 @@ test('Builds formatted teacher WhatsApp introductory booking URL', () => {
 });
 
 test('Direct telephone call link points to teacher phone', () => {
+  assert.strictEqual(TEACHER_PHONE_RAW, '905055377504');
   assert.strictEqual(getTeacherTelLink(), `tel:+${TEACHER_PHONE_RAW}`);
+  assert.strictEqual(getTeacherTelLink(), 'tel:+905055377504');
 });

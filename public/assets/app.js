@@ -76,15 +76,27 @@ class TeacherApp {
     const container = document.getElementById('learning-modes-grid');
     if (!container) return;
 
-    container.innerHTML = LEARNING_MODES.map(mode => `
-      <div class="p-6 rounded-3xl bg-white border border-amber-100 card-soft-shadow hover:shadow-lg transition">
-        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
-          <i data-lucide="${mode.icon}" class="w-6 h-6"></i>
+    container.innerHTML = LEARNING_MODES.map(mode => {
+      const isInactive = mode.available === false;
+      return `
+      <div class="p-6 rounded-3xl bg-white border ${isInactive ? 'border-slate-200 opacity-60 bg-slate-50/60' : 'border-amber-100 card-soft-shadow hover:shadow-lg'} transition relative overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl ${isInactive ? 'bg-slate-100 text-slate-400' : 'bg-amber-50 text-amber-700'} flex items-center justify-center">
+              <i data-lucide="${mode.icon}" class="w-6 h-6"></i>
+            </div>
+            ${isInactive ? `
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-600 border border-slate-300">
+                ${mode.badge || 'İnaktif'}
+              </span>
+            ` : ''}
+          </div>
+          <h4 class="text-base font-bold ${isInactive ? 'text-slate-600' : 'text-slate-900'} mb-1.5">${sanitizeText(mode.title)}</h4>
+          <p class="text-xs ${isInactive ? 'text-slate-400' : 'text-slate-500'} leading-relaxed">${sanitizeText(mode.description)}</p>
         </div>
-        <h4 class="text-base font-bold text-slate-900 mb-1.5">${sanitizeText(mode.title)}</h4>
-        <p class="text-xs text-slate-500 leading-relaxed">${sanitizeText(mode.description)}</p>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   selectSubjectAndScroll(subjectId) {
@@ -107,6 +119,16 @@ class TeacherApp {
       gradeSelect.innerHTML = GRADE_LEVELS.map(g => `
         <option value="${g.id}" ${g.id === this.selectedGrade ? 'selected' : ''}>
           ${g.name}
+        </option>
+      `).join('');
+    }
+
+    // Populate mode selector
+    const modeSelect = document.getElementById('wiz-mode');
+    if (modeSelect) {
+      modeSelect.innerHTML = LEARNING_MODES.map(m => `
+        <option value="${m.id}" ${m.id === this.selectedMode ? 'selected' : ''} ${m.available === false ? 'disabled class="text-slate-400 bg-slate-100"' : ''}>
+          ${m.title} ${m.available === false ? '(Şu Anda İnaktif / Kontenjan Dolu)' : ''}
         </option>
       `).join('');
     }

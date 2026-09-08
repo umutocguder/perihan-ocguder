@@ -36,9 +36,16 @@ test('Subject packages and curriculum coverage', () => {
   });
 });
 
-test('Learning modes support flexible tuition models', () => {
+test('Learning modes support flexible tuition models and inactive states', () => {
   assert.strictEqual(LEARNING_MODES.length, 3);
   const modeIds = LEARNING_MODES.map(m => m.id);
   assert.strictEqual(modeIds.includes('ONE_ON_ONE'), true);
   assert.strictEqual(modeIds.includes('ONLINE'), true);
+  assert.strictEqual(modeIds.includes('BOUTIQUE_PAIR'), true);
+
+  const oneOnOne = LEARNING_MODES.find(m => m.id === 'ONE_ON_ONE');
+  assert.strictEqual(oneOnOne.available, true);
+
+  const boutique = LEARNING_MODES.find(m => m.id === 'BOUTIQUE_PAIR');
+  assert.strictEqual(boutique.available, false);
 });
