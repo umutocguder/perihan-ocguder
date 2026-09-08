@@ -1,0 +1,218 @@
+/**
+ * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Copyright (c) 2026 11hopem. All rights reserved.
+ * Licensed under 11 Hopem Software Proprietary License.
+ */
+
+import { TEACHER_INFO, GRADE_LEVELS, SUBJECT_PACKAGES, LEARNING_MODES } from '../src/curriculumData.js';
+import { processLessonBooking, normalizePhone, sanitizeText } from '../src/bookingEngine.js';
+import { buildTeacherWhatsAppUrl, getTeacherTelLink } from '../src/whatsappTeacher.js';
+
+class TeacherApp {
+  constructor() {
+    this.selectedGrade = 'GRADE_1';
+    this.selectedSubject = 'OKUMA_YAZMA';
+    this.selectedMode = 'ONE_ON_ONE';
+    this.init();
+  }
+
+  init() {
+    this.renderCurriculumCards();
+    this.renderLearningModes();
+    this.setupWizardOptions();
+    this.setupEventListeners();
+    this.updateRecommendationPreview();
+    this.setupLucide();
+  }
+
+  setupLucide() {
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  }
+
+  renderCurriculumCards() {
+    const container = document.getElementById('curriculum-grid');
+    if (!container) return;
+
+    container.innerHTML = SUBJECT_PACKAGES.map(pkg => `
+      <div class="rounded-3xl bg-white border border-teal-100 p-6 sm:p-7 card-soft-shadow card-soft-hover transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold">
+              <i data-lucide="${pkg.icon}" class="w-6 h-6"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70">
+              ${sanitizeText(pkg.badge)}
+            </span>
+          </div>
+
+          <span class="text-xs font-bold text-teal-600 block mb-1">${sanitizeText(pkg.subtitle)}</span>
+          <h3 class="text-lg font-black text-slate-900 mb-2">${sanitizeText(pkg.title)}</h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-5">${sanitizeText(pkg.shortDesc)}</p>
+
+          <div class="border-t border-slate-100 pt-4 mb-6">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2.5">Kazanım Hedefleri:</span>
+            <ul class="space-y-2">
+              ${pkg.objectives.map(obj => `
+                <li class="flex items-start gap-2 text-xs text-slate-600 font-medium">
+                  <i data-lucide="check" class="w-4 h-4 text-teal-600 shrink-0 mt-0.5"></i>
+                  <span>${sanitizeText(obj)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <button onclick="window.teacherApp.selectSubjectAndScroll('${pkg.id}')" class="w-full py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs transition flex items-center justify-center gap-2 shadow-sm">
+          <span>Ön Görüşme ve Bilgi Al</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    `).join('');
+  }
+
+  renderLearningModes() {
+    const container = document.getElementById('learning-modes-grid');
+    if (!container) return;
+
+    container.innerHTML = LEARNING_MODES.map(mode => `
+      <div class="p-6 rounded-3xl bg-white border border-amber-100 card-soft-shadow hover:shadow-lg transition">
+        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+          <i data-lucide="${mode.icon}" class="w-6 h-6"></i>
+        </div>
+        <h4 class="text-base font-bold text-slate-900 mb-1.5">${sanitizeText(mode.title)}</h4>
+        <p class="text-xs text-slate-500 leading-relaxed">${sanitizeText(mode.description)}</p>
+      </div>
+    `).join('');
+  }
+
+  selectSubjectAndScroll(subjectId) {
+    this.selectedSubject = subjectId;
+    const radio = document.querySelector(`input[name="wiz-subject"][value="${subjectId}"]`);
+    if (radio) radio.checked = true;
+
+    this.updateRecommendationPreview();
+
+    const wizard = document.getElementById('booking-wizard-section');
+    if (wizard) {
+      wizard.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  setupWizardOptions() {
+    // Populate grade selector
+    const gradeSelect = document.getElementById('wiz-grade');
+    if (gradeSelect) {
+      gradeSelect.innerHTML = GRADE_LEVELS.map(g => `
+        <option value="${g.id}" ${g.id === this.selectedGrade ? 'selected' : ''}>
+          ${g.name}
+        </option>
+      `).join('');
+    }
+
+    // Populate subject radio buttons
+    const subjectContainer = document.getElementById('wiz-subject-container');
+    if (subjectContainer) {
+      subjectContainer.innerHTML = SUBJECT_PACKAGES.map(s => `
+        <label class="cursor-pointer">
+          <input type="radio" name="wiz-subject" value="${s.id}" class="peer sr-only" ${s.id === this.selectedSubject ? 'checked' : ''}>
+          <div class="p-3.5 rounded-2xl border border-slate-200 peer-checked:border-teal-600 peer-checked:bg-teal-50/60 transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="${s.icon}" class="w-4 h-4 text-teal-700"></i>
+              <span class="text-xs font-bold text-slate-800">${s.title}</span>
+            </div>
+            <span class="text-[10px] font-semibold text-slate-400">${s.durationMin} Dk</span>
+          </div>
+        </label>
+      `).join('');
+    }
+  }
+
+  updateRecommendationPreview() {
+    const previewContainer = document.getElementById('wizard-recommendation-box');
+    if (!previewContainer) return;
+
+    const gradeId = document.getElementById('wiz-grade')?.value || this.selectedGrade;
+    const subjectRadio = document.querySelector('input[name="wiz-subject"]:checked');
+    const subjectId = subjectRadio ? subjectRadio.value : this.selectedSubject;
+    const modeSelect = document.getElementById('wiz-mode')?.value || this.selectedMode;
+
+    const grade = GRADE_LEVELS.find(g => g.id === gradeId) || GRADE_LEVELS[1];
+    const subject = SUBJECT_PACKAGES.find(s => s.id === subjectId) || SUBJECT_PACKAGES[0];
+
+    let recText = 'Haftada 2 Seans (Önerilen)';
+    if (grade.id === 'GRADE_1' && subject.id === 'OKUMA_YAZMA') {
+      recText = 'Haftada 2 veya 3 Seans (Okuma-yazma temelini hızla pekiştirmek için)';
+    } else if (subject.id === 'ODEV_KOCLUGU') {
+      recText = 'Haftada 3 Seans (Düzenli çalışma disiplini yerleştirmek için)';
+    }
+
+    previewContainer.innerHTML = `
+      <div class="p-4 rounded-2xl bg-teal-50/80 border border-teal-200 text-teal-900 text-xs flex items-center justify-between">
+        <div>
+          <span class="font-extrabold block text-teal-950">Pedagojik Öneri & Seans Planı:</span>
+          <span class="text-slate-600 text-[11px] mt-0.5 block">${recText} • Seans: ${subject.durationMin} Dakika</span>
+        </div>
+        <div class="text-right">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">
+            Ücretsiz Ön Seviye Tespiti
+          </span>
+        </div>
+      </div>
+    `;
+    this.setupLucide();
+  }
+
+  setupEventListeners() {
+    // Changes in wizard inputs
+    document.getElementById('wiz-grade')?.addEventListener('change', () => this.updateRecommendationPreview());
+    document.getElementById('wiz-mode')?.addEventListener('change', () => this.updateRecommendationPreview());
+
+    document.querySelectorAll('input[name="wiz-subject"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        this.selectedSubject = e.target.value;
+        this.updateRecommendationPreview();
+      });
+    });
+
+    // Form submission
+    const form = document.getElementById('booking-wizard-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        this.handleFormSubmit();
+      });
+    }
+  }
+
+  handleFormSubmit() {
+    const studentName = document.getElementById('wiz-student-name')?.value || '';
+    const parentName = document.getElementById('wiz-parent-name')?.value || '';
+    const parentPhone = document.getElementById('wiz-parent-phone')?.value || '';
+    const gradeId = document.getElementById('wiz-grade')?.value || 'GRADE_1';
+    const subjectRadio = document.querySelector('input[name="wiz-subject"]:checked');
+    const subjectId = subjectRadio ? subjectRadio.value : 'OKUMA_YAZMA';
+    const modeId = document.getElementById('wiz-mode')?.value || 'ONE_ON_ONE';
+    const notes = document.getElementById('wiz-notes')?.value || '';
+
+    try {
+      const bookingData = processLessonBooking({
+        studentName,
+        parentName,
+        parentPhone,
+        gradeId,
+        subjectId,
+        modeId,
+        notes
+      });
+
+      const url = buildTeacherWhatsAppUrl(bookingData);
+      window.open(url, '_blank');
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+}
+
+window.teacherApp = new TeacherApp();
