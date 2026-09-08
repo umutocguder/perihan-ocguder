@@ -56,6 +56,11 @@
         <span class="hidden md:inline text-teal-200">
           İlkokul Temeli, Okuma-Yazma & Yeni Nesil Matematik
         </span>
+        <span class="hidden lg:inline text-teal-600">•</span>
+        <span class="hidden lg:inline text-teal-200 flex items-center gap-1">
+          <i data-lucide="map-pin" class="w-3 h-3 text-amber-400"></i>
+          <span>Meram, Konya</span>
+        </span>
       </div>
 
       <div class="flex items-center gap-4 ml-auto">
@@ -95,6 +100,7 @@
         <a href="#booking-wizard-section" class="hover:text-teal-700 transition">Ön Görüşme Randevusu</a>
         <a href="#philosophy-section" class="hover:text-teal-700 transition">Öğretim Yaklaşımı</a>
         <a href="#testimonials-section" class="hover:text-teal-700 transition">Veli Yorumları</a>
+        <a href="#location-section" class="hover:text-teal-700 transition">Konum & Ulaşım</a>
         <a href="#faq-section" class="hover:text-teal-700 transition">S.S.S.</a>
       </nav>
 
@@ -522,8 +528,125 @@
     </div>
   </section>
 
+  <!-- LOCATION & MAP SECTION -->
+  <section id="location-section" class="py-16 bg-[#fdfbf7] border-b border-amber-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold text-teal-700 uppercase tracking-widest block mb-1">
+          Ders & Çalışma Alanı
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          Meram / Konya Çalışma Lokasyonumuz
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-2">
+          Öğrencilerimiz için sakin, odaklanmaya uygun, zengin somut eğitim materyalleriyle donatılmış nezih ders ortamı.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left Address & Directions Card -->
+        <div class="lg:col-span-5 flex flex-col justify-between p-6 sm:p-8 rounded-3xl bg-white border border-amber-100 card-soft-shadow">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold mb-6">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teal-600"></i>
+              <span>Konya / Meram</span>
+            </div>
+
+            <h3 class="text-xl font-black text-slate-900 mb-3">
+              Yüz Yüze Özel Ders Adresi
+            </h3>
+            
+            <div class="space-y-4 mb-6">
+              <div class="flex items-start gap-3 p-4 rounded-2xl bg-amber-50/60 border border-amber-200/70">
+                <i data-lucide="home" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+                <div class="text-xs">
+                  <span class="font-extrabold text-slate-900 block mb-0.5">Açık Adres:</span>
+                  <p class="text-slate-700 leading-relaxed font-semibold">
+                    Çaybaşı Mah. Baruthane Cad. No: 83/3<br>
+                    Meram / KONYA
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-teal-50/50 border border-teal-100 text-xs text-slate-600 space-y-2">
+                <div class="flex items-center gap-2 font-bold text-teal-900">
+                  <i data-lucide="compass" class="w-4 h-4 text-teal-600"></i>
+                  <span>Ulaşım Kolaylığı</span>
+                </div>
+                <p class="leading-relaxed text-[11px]">
+                  Meram ilçe merkezine ve ana ulaşım akslarına yakın, otopark sıkıntısı bulunmayan, velilerimizin öğrencilerini güvenle bırakıp karşılayabileceği huzurlu bir muhit.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-2.5 pt-4 border-t border-slate-100">
+            <a 
+              href="https://www.google.com/maps/search/?api=1&query=%C3%87ayba%C5%9F%C4%B1+Mahallesi+Baruthane+Caddesi+No:83+Meram+Konya" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs transition flex items-center justify-center gap-2 shadow-sm"
+            >
+              <i data-lucide="navigation" class="w-4 h-4 text-amber-300"></i>
+              <span>Google Haritalar'da Yol Tarifi Al</span>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2">
+              <a 
+                href="https://maps.apple.com/?q=%C3%87ayba%C5%9F%C4%B1+Mahallesi+Baruthane+Caddesi+No:83+Meram+Konya" 
+                target="_blank"
+                rel="noopener noreferrer"
+                class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-[11px] transition flex items-center justify-center gap-1.5"
+              >
+                <i data-lucide="map" class="w-3.5 h-3.5 text-slate-500"></i>
+                <span>Apple Harita</span>
+              </a>
+
+              <a 
+                href="https://wa.me/905055377504?text=Merhaba%20Perihan%20Hocam,%20ders%20için%20adres%20ve%20konum%20bilgisi%20alabilir%20miyim?" 
+                target="_blank"
+                class="py-2.5 px-3 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-100/60 text-emerald-800 font-bold text-[11px] transition flex items-center justify-center gap-1.5"
+              >
+                <i data-lucide="share-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                <span>Konum İste</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Map Embed -->
+        <div class="lg:col-span-7 rounded-3xl bg-white border border-amber-100 card-soft-shadow overflow-hidden min-h-[380px] sm:min-h-[440px] flex flex-col">
+          <div class="p-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2 font-bold text-slate-700">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teal-700"></i>
+              <span>Canlı Harita Görünümü</span>
+            </div>
+            <span class="text-[11px] text-slate-400 font-medium">Çaybaşı Mah. Baruthane Cad. 83/3</span>
+          </div>
+
+          <div class="relative flex-1 w-full min-h-[340px]">
+            <iframe 
+              title="Perihan Öçgüder Ders Lokasyonu"
+              src="https://maps.google.com/maps?q=%C3%87ayba%C5%9F%C4%B1+Mahallesi+Baruthane+Caddesi+No:83+Meram+Konya&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              class="absolute inset-0 w-full h-full border-0"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
   <!-- FAQ SECTION -->
-  <section id="faq-section" class="py-16 bg-[#fdfbf7] border-b border-amber-100">
+  <section id="faq-section" class="py-16 bg-white border-b border-amber-100">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center mb-10">
@@ -622,7 +745,7 @@
 
         <!-- Col 3 -->
         <div class="space-y-2">
-          <span class="text-white font-bold text-sm block mb-3">İletişim & Randevu</span>
+          <span class="text-white font-bold text-sm block mb-3">İletişim & Lokasyon</span>
           <p class="flex items-center gap-2 text-white font-bold">
             <i data-lucide="phone" class="w-4 h-4 text-amber-400"></i>
             <a href="tel:+905055377504">0505 537 75 04</a>
@@ -631,8 +754,12 @@
             <i data-lucide="message-square" class="w-4 h-4 text-emerald-400"></i>
             <a href="https://wa.me/905055377504" target="_blank">WhatsApp Ön Görüşme Hattı</a>
           </p>
-          <p class="text-[11px] text-teal-300/70 pt-1">
-            Yüz Yüze & Online Canlı Ders Seçenekleri
+          <p class="flex items-start gap-2 text-teal-200/90 pt-1">
+            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+            <a href="#location-section" class="hover:text-white transition">Çaybaşı Mah. Baruthane Cad. No: 83/3, Meram / Konya</a>
+          </p>
+          <p class="text-[11px] text-teal-300/70 pt-0.5">
+            Meram / Konya & Canlı Online Ders Seçenekleri
           </p>
         </div>
 

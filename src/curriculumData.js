@@ -11,7 +11,11 @@ export const TEACHER_INFO = {
   graduatesCount: '1.200+',
   readingSuccessRate: '%100',
   parentSatisfactionRate: '%99.8',
-  location: 'Ankara',
+  city: 'Konya',
+  district: 'Meram',
+  neighborhood: 'Çaybaşı Mah.',
+  address: 'Çaybaşı Mah. Baruthane Cad. No: 83/3, Meram / Konya',
+  location: 'Meram, Konya',
   educationPhilosophy: 'Her çocuk kendi hızında ve doğru yöntemle parlar. Ezberleten değil, öğrenmeyi sevdiren 25 yıllık şefkatli disiplin.'
 };
 

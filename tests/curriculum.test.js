@@ -13,6 +13,9 @@ test('Teacher identity and credibility metrics', () => {
   assert.strictEqual(TEACHER_INFO.experienceYears, 25);
   assert.strictEqual(typeof TEACHER_INFO.title, 'string');
   assert.strictEqual(TEACHER_INFO.title.includes('Uzman Sınıf Öğretmeni'), true);
+  assert.strictEqual(TEACHER_INFO.city, 'Konya');
+  assert.strictEqual(TEACHER_INFO.district, 'Meram');
+  assert.strictEqual(TEACHER_INFO.address.includes('Çaybaşı'), true);
 });
 
 test('Grade levels array covers early childhood to grade 4', () => {

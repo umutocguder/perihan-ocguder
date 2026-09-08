@@ -55,3 +55,20 @@
   - `tests/booking.test.js`, `tests/curriculum.test.js`, `tests/whatsapp.test.js`
   - `/Users/umut/ai-context/projeler/perihan-ocguder.md`
 - **Mevcut Durum**: 11/11 test başarılı, `public/` derlendi, git commit & push için hazır.
+
+### [2026-09-08 18:46] Meram/Konya Çalışma Lokasyonu ve Canlı Harita Entegre Edildi
+- **Görev ve Amaç**: Perihan Öçgüder'in yüz yüze ders çalışma adresi olan `Çaybaşı Mah. Baruthane Cad. No: 83/3, Meram / Konya` bilgisinin sisteme işlenmesi ve web sitesine interaktif Google Haritası ve yol tarifi butonlarının eklenmesi.
+- **Teknik Kararlar ve Mimarî**:
+  1. `src/curriculumData.js`: `TEACHER_INFO` objesine `city: 'Konya'`, `district: 'Meram'`, `neighborhood: 'Çaybaşı Mah.'`, `address` ve `location` alanları eklendi.
+  2. `index.html`:
+     - Üst bilgilendirme çubuğuna `Meram, Konya` lokasyon rozeti eklendi.
+     - Gezinme menüsüne (Navbar) doğrudan `#location-section` bağlantısı eklendi.
+     - SSS bölümünün hemen öncesine özel bir `Konum & Ulaşım` bölümü (`#location-section`) inşa edildi: Açık adres, ulaşım kolaylığı özeti, doğrudan tek tıkla Google Haritalar'da yol tarifi alma, Apple Haritalar bağlantısı, tek tıkla WhatsApp üzerinden konum isteme butonu ve gömülü Google Harita (`iframe`) entegre edildi.
+     - Footer (Alt Bilgi) iletişim sütununa Meram/Konya açık adresi ve lokasyon linki eklendi.
+  3. `legal/kvkk.html`: Veri sorumlusu adres bilgisi güncellendi.
+  4. `tests/curriculum.test.js`: Öğretmen kimlik metrikleri testine şehir, ilçe ve adres doğrulamaları eklendi.
+  5. `ai-context`: `/Users/umut/ai-context/projeler/perihan-ocguder.md` içine ders ve çalışma adresi kaydedildi.
+- **Etkilenen Dosyalar**:
+  - `src/curriculumData.js`, `index.html`, `legal/kvkk.html`, `tests/curriculum.test.js`
+  - `/Users/umut/ai-context/projeler/perihan-ocguder.md`
+- **Mevcut Durum**: 11/11 test başarılı, `public/` derlendi, git commit & push için hazır.
