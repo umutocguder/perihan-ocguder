@@ -5,7 +5,7 @@ This document sets the mandatory architecture, coding standards, and compliance 
 ---
 
 ## 1. Project Overview & Educator Identity
-- **Educator:** Perihan Öçgüder (25 Yıllık Uzman İlkokul Öğretmeni)
+- **Educator:** Perihan Öçgüder (31 Yılı Aşkın Uzman İlkokul Öğretmeni)
 - **Domain Focus:** Primary school education (grades 1-4), early literacy, foundational mathematics, reading comprehension, BİLSEM preparation, homework coaching.
 - **Technology Stack:** Modern HTML5, Tailwind CSS, Lucide Icons, Modular Vanilla JavaScript (ES Modules), Node.js Native Test Runner, Vercel Edge Hosting.
 - **Repository:** `umutocguder/perihan-ocguder` (GitHub Private)

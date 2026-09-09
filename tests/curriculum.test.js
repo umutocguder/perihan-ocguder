@@ -10,7 +10,7 @@ import { TEACHER_INFO, GRADE_LEVELS, SUBJECT_PACKAGES, LEARNING_MODES } from '..
 
 test('Teacher identity and credibility metrics', () => {
   assert.strictEqual(TEACHER_INFO.name, 'Perihan Öçgüder');
-  assert.strictEqual(TEACHER_INFO.experienceYears, 25);
+  assert.strictEqual(TEACHER_INFO.experienceYears, 31);
   assert.strictEqual(typeof TEACHER_INFO.title, 'string');
   assert.strictEqual(TEACHER_INFO.title.includes('Uzman Sınıf Öğretmeni'), true);
   assert.strictEqual(TEACHER_INFO.city, 'Konya');

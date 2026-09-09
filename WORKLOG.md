@@ -72,3 +72,21 @@
   - `src/curriculumData.js`, `index.html`, `legal/kvkk.html`, `tests/curriculum.test.js`
   - `/Users/umut/ai-context/projeler/perihan-ocguder.md`
 - **Mevcut Durum**: 11/11 test başarılı, `public/` derlendi, git commit & push için hazır.
+
+### [2026-09-09 10:58] Öğretmenlik Tecrübesi 31+ Yıla Güncellendi ve Mobil WhatsApp CTA Butonu Optimize Edildi
+- **Görev ve Amaç**: Perihan Öçgüder'in öğretmenlik tecrübesinin 31 yılı aşkın olarak revize edilmesi ve mobil cihazlarda (küçük ekranlar) üst gezinme çubuğundaki (Navbar) WhatsApp butonunun taşma/kırılma sorununu çözen şık ve duyarlı (responsive) bir arayüze kavuşturulması.
+- **Teknik Kararlar ve Mimarî**:
+  1. `src/curriculumData.js`: `TEACHER_INFO.experienceYears = 31`, `title = '31 Yılı Aşkın Uzman Sınıf Öğretmeni'` ve eğitim felsefesi metni güncellendi.
+  2. `index.html`:
+     - Mobil Header / Navbar: `h-16 sm:h-20` duyarlı yüksekliği, logo küçülme optimizasyonu (`w-9 h-9 sm:w-12 sm:h-12`) ve `shrink-0` eklendi.
+     - WhatsApp CTA Butonu: Küçük mobil ekranlarda kırılmayı önleyen kompakt ve şık zümrüt yeşili gradient hap buton tasarımı (`hidden sm:inline` tam metin, `sm:hidden` sadece "WhatsApp" rozeti, `whitespace-nowrap`, `active:scale-95` dokunmatik geri bildirim).
+     - Üst Bar (`<aside>`): Mobilde tek satıra sığan kompakt "31+ Yıl Uzman Öğretmen" rozeti ve telefon düzeni.
+     - Hero, Hakkımda, Veli Yorumları, Footer, Meta Açıklamaları ve Title alanlarındaki tüm 25 yıl referansları 31 yıla yükseltildi.
+  3. `legal/yasal-bilgilendirme.html` & `package.json` & `README.md` & `AGENTS.md` & `assets/icons/`: Deneyim süresi 31+ yıl olarak güncellendi.
+  4. `tests/curriculum.test.js`: Birim testi assertion'ı 31 yıla uyarlandı (11/11 test %100 başarılı).
+  5. `ai-context`: Ortak bağlam dosyaları (`01-projeler.md`, `perihan-ocguder.md`) güncellendi.
+- **Etkilenen Dosyalar**:
+  - `src/curriculumData.js`, `index.html`, `tests/curriculum.test.js`
+  - `package.json`, `README.md`, `AGENTS.md`, `legal/yasal-bilgilendirme.html`, `assets/icons/`
+  - `public/` (build ile senkronize edildi)
+- **Mevcut Durum**: 11/11 test başarılı, `public/` derlendi, Vercel CI/CD için hazır.

@@ -6,8 +6,8 @@
 
 export const TEACHER_INFO = {
   name: 'Perihan Öçgüder',
-  title: 'Uzman Sınıf Öğretmeni',
-  experienceYears: 25,
+  title: '31 Yılı Aşkın Uzman Sınıf Öğretmeni',
+  experienceYears: 31,
   graduatesCount: '1.200+',
   readingSuccessRate: '%100',
   parentSatisfactionRate: '%99.8',
@@ -16,7 +16,7 @@ export const TEACHER_INFO = {
   neighborhood: 'Çaybaşı Mah.',
   address: 'Çaybaşı Mah. Baruthane Cad. No: 83/3, Meram / Konya',
   location: 'Meram, Konya',
-  educationPhilosophy: 'Her çocuk kendi hızında ve doğru yöntemle parlar. Ezberleten değil, öğrenmeyi sevdiren 25 yıllık şefkatli disiplin.'
+  educationPhilosophy: 'Her çocuk kendi hızında ve doğru yöntemle parlar. Ezberleten değil, öğrenmeyi sevdiren 31 yılı aşkın şefkatli disiplin.'
 };
 
 export const GRADE_LEVELS = [
