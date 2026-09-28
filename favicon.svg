@@ -1,0 +1,35 @@
+<!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" width="450" height="100">
+  <defs>
+    <linearGradient id="teacherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Open Book & Star Icon -->
+  <g transform="translate(10, 15)">
+    <!-- Book Wings -->
+    <path d="M 40 55 C 28 48 12 48 5 52 L 5 22 C 12 18 28 18 40 25 Z" fill="url(#teacherGrad)"/>
+    <path d="M 40 55 C 52 48 68 48 75 52 L 75 22 C 68 18 52 18 40 25 Z" fill="#14B8A6"/>
+    <!-- Center Spine -->
+    <line x1="40" y1="23" x2="40" y2="58" stroke="#0F766E" stroke-width="3"/>
+    <!-- Radiant Star Above -->
+    <path d="M 40 4 L 43 12 L 51 13 L 45 18 L 47 26 L 40 22 L 33 26 L 35 18 L 29 13 L 37 12 Z" fill="url(#goldStar)"/>
+  </g>
+
+  <!-- Text -->
+  <text x="100" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#0F766E" letter-spacing="-0.5">
+    PERİHAN ÖÇGÜDER
+  </text>
+  <text x="100" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#D97706" letter-spacing="1.5">
+    UZMAN SINIF ÖĞRETMENİ
+  </text>
+  <text x="310" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#64748B">
+    • 31 Yılı Aşkın Tecrübe
+  </text>
+</svg>
