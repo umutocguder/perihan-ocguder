@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-10-02T21:43:48.650Z",
+    "teacherName": "Perihan Öçgüder",
+    "packagesCount": 5,
+    "sha256": "5fd2abf745c0749e7d1266d9fb13399afd09bf4c26d9e368c9e31d0b8d989f02",
+    "fileSize": 5432,
+    "backupFile": "perihan_backup_2026-10-02T21-43-48-650Z.json",
+    "latestBackupFile": "perihan_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:43:48.469Z",
+    "teacherName": "Perihan Öçgüder",
+    "packagesCount": 5,
+    "sha256": "55d2bfce8fda9b37544477d5a3e44ae8b8bbc6b0e4281fc10df6127f14097ef7",
+    "fileSize": 5432,
+    "backupFile": "perihan_backup_2026-10-02T21-43-48-469Z.json",
+    "latestBackupFile": "perihan_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-02T21:43:48.242Z",
+    "teacherName": "Perihan Öçgüder",
+    "packagesCount": 5,
+    "sha256": "9a21b153cbeef34f99657a5d628589b5009740976963a8cc200b93b6ba429825",
+    "fileSize": 5432,
+    "backupFile": "perihan_backup_2026-10-02T21-43-48-242Z.json",
+    "latestBackupFile": "perihan_latest_backup.json"
+  }
+]

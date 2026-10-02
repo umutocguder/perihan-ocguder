@@ -1,5 +1,32 @@
 # Perihan Öçgüder Worklog & AI Context Handoff
 
+### [2026-10-03 00:44] Zorunlu Otonom Backend ve Veri Yedekleme Standardı Uygulaması
+- **Görev ve Amaç**:
+  - Global kural standardı (Madde 17) uyarınca öğretmen profili, müfredat paketleri ve ders rezervasyon verilerinin otonom yedekleme altyapısının kurulması.
+  - Sistemin kullanıcı müdahalesi olmadan derleme öncesi (`prebuild`), test öncesi (`pretest`) ve betik tetikleyicisiyle otomatik snapshot oluşturması.
+- **Teknik Kararlar ve Mimari Değişiklikler**:
+  1. **Yedekleme Servisi (`src/backupService.js`)**:
+     - `createTeacherBackup()`, `verifyTeacherBackupIntegrity()`, `restoreTeacherFromBackup()` fonksiyonları eklendi.
+     - SHA-256 bütünlük kontrolü ve `perihan_checksums.json` denetim kaydı oluşturuldu (maks. 30 kayıt döngüsü).
+     - Zaman damgalı anlık görüntüler (`perihan_backup_*.json`) ve `perihan_latest_backup.json` üretimi sağlandı.
+  2. **Otomasyon Betiği ve Kanca (`scripts/backupTeacherData.js`)**:
+     - `npm run backup`, `prebuild` ve `pretest` hook'ları ile otomatik veri yedekleme sağlandı.
+  3. **Git ve Dizin Hijyeni (`.gitignore`)**:
+     - Zaman damgalı yedekler `.gitignore`'a eklendi; en güncel yedek ve denetim logu repoda güvenceye alındı.
+  4. **Otomatik Testler (`tests/backup.test.js`)**:
+     - Snapshot üretimi, SHA-256 doğrulama, bütünlük kontrolü ve yedekten geri yükleme testleri yazıldı.
+- **Etkilenen Dosyalar**:
+  - [src/backupService.js](file:///Users/umut/mycodespaces/perihan-ocguder/src/backupService.js)
+  - [scripts/backupTeacherData.js](file:///Users/umut/mycodespaces/perihan-ocguder/scripts/backupTeacherData.js)
+  - [tests/backup.test.js](file:///Users/umut/mycodespaces/perihan-ocguder/tests/backup.test.js)
+  - [package.json](file:///Users/umut/mycodespaces/perihan-ocguder/package.json)
+  - [.gitignore](file:///Users/umut/mycodespaces/perihan-ocguder/.gitignore)
+- **Mevcut Durum ve Doğrulama**:
+  - `npm test`: 16/16 birim testi %100 BAŞARILI.
+  - Yedekleme bütünlüğü ve SHA-256 hash doğrulaması teyit edildi.
+
+---
+
 ### [2026-09-08 18:23] Proje Başlatıldı ve Mimari Temel Kuruldu
 - **Görev ve Amaç**: Kullanıcının annesi Perihan Öçgüder (25 yıllık uzman sınıf öğretmeni) için özel ders, eğitim felsefesi ve veli ön görüşme randevu platformunun kurulması.
 - **Teknik Kararlar ve Mimarî**:
