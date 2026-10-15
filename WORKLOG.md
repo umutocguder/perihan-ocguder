@@ -125,3 +125,14 @@
 - **Görev ve Amaç**: Chrome sekmesinde özgün Perihan Öçgüder logosunun görünmesi için `public/favicon.ico`, `public/og-image.png`, `public/robots.txt` ve `public/sitemap.xml` dosyaları oluşturuldu; `public/index.html` içerisine metadata icons, Open Graph, Twitter ve Schema.org Person JSON-LD entegre edildi.
 - **Doğrulama**: 13 adet test çalıştırıldı (All Passed).
 - **Etkilenen Dosyalar**: Favicon ve SEO dosyaları, `WORKLOG.md`.
+
+---
+
+## 2026-10-15 17:15 - Navigasyon Çubuğu Yeniden Tasarlandı (Spacious Pill Nav & Mobile Drawer)
+- **Görev ve Amaç**: Kullanıcının "navigation bar çok sıkışık" geri bildirimi doğrultusunda, menüdeki 7 uzun metinli linkin yarattığı kalabalık giderildi ve masaüstü/mobil için ferah, modern bir mimariye geçildi.
+- **Teknik Kararlar ve Mimarî**:
+  1. **Masaüstü Ferah Kapsül Navigasyon (Floating Pill)**: Tekrarlayan ve uzun metinler elenerek 6 özlü bağlantı (`Dersler`, `Hakkımda`, `Yaklaşım`, `Yorumlar`, `Konum`, `S.S.S.`) zarif, yuvarlak bir pill kapsülü içerisine alındı (`bg-slate-100/70 border-slate-200/60 rounded-full`). Logo ve aksiyon butonu arasında geniş bir nefes alanı açıldı.
+  2. **Mobil & Tablet Drawer (Slide-Over Menü)**: Küçük ve orta ölçekli ekranlarda linklerin gizlenmesi yerine şık bir hamburger butonu (`#mobile-menu-toggle`) eklendi. Tıklandığında yumuşak backdrop blur ile açılan, ikonlu ve hızlı iletişim kartları içeren slide-over menü paneli (`#mobile-menu`) entegre edildi (`assets/app.js` üzerinden yönetiliyor).
+  3. **Aksiyon Buton Düzeni**: WhatsApp randevu butonu ve menü butonu uyumlu, kırılmayan kompakt bir küme olarak hizalandı.
+- **Doğrulama**: 16 adet otomatik birim testi çalıştırıldı (`npm test` 16/16 Passed), `npm run build` ile `public/` eşitlendi.
+- **Etkilenen Dosyalar**: `index.html`, `assets/app.js`, `public/index.html`, `public/assets/app.js`, `WORKLOG.md`.

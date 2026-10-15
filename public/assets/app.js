@@ -21,6 +21,7 @@ class TeacherApp {
     this.renderLearningModes();
     this.setupWizardOptions();
     this.setupEventListeners();
+    this.setupMobileMenu();
     this.updateRecommendationPreview();
     this.setupLucide();
   }
@@ -234,6 +235,42 @@ class TeacherApp {
     } catch (err) {
       alert(err.message);
     }
+  }
+
+  setupMobileMenu() {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const backdrop = document.getElementById('mobile-menu-backdrop');
+
+    if (!toggleBtn || !menu) return;
+
+    const openMenu = () => {
+      menu.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      this.setupLucide();
+    };
+
+    const closeMenu = () => {
+      menu.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    };
+
+    toggleBtn.addEventListener('click', openMenu);
+    closeBtn?.addEventListener('click', closeMenu);
+    backdrop?.addEventListener('click', closeMenu);
+
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+        closeMenu();
+      }
+    });
+
+    // Close on clicking any anchor inside the mobile menu
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
   }
 }
 
