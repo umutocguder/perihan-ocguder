@@ -136,3 +136,28 @@
   3. **Aksiyon Buton Düzeni**: WhatsApp randevu butonu ve menü butonu uyumlu, kırılmayan kompakt bir küme olarak hizalandı.
 - **Doğrulama**: 16 adet otomatik birim testi çalıştırıldı (`npm test` 16/16 Passed), `npm run build` ile `public/` eşitlendi.
 - **Etkilenen Dosyalar**: `index.html`, `assets/app.js`, `public/index.html`, `public/assets/app.js`, `WORKLOG.md`.
+
+
+---
+
+## 2026-10-24 18:25 - Tam Kapsamlı Karanlık Mod (Dark Mode) Mimarisi ve Tema Yöneticisi
+- **Görev ve Amaç**: Kullanıcının "Dark mode de ekleyebilir miyiz" isteği doğrultusunda, tüm platforma (ana sayfa, bileşenler, dinamik kartlar, sihirbaz ve yasal sayfalar) uyumlu, kalıcı ve sıfır FOUC (Flash of Unstyled Content) özellikli karanlık mod eklendi.
+- **Teknik Kararlar ve Mimarî**:
+  1. **Tema Yönetim Modülü (`src/themeManager.js`)**:
+     - `getStorage`, `getStoredTheme`, `getSystemTheme`, `getEffectiveTheme`, `applyTheme`, `toggleTheme` fonksiyonları oluşturuldu.
+     - `localStorage` ve `window.matchMedia('(prefers-color-scheme: dark)')` desteği sağlandı.
+     - Hem tarayıcı hem Node.js test ortamında kusursuz çalışacak şekilde yalıtımlı yazıldı.
+  2. **Anti-FOUC (Flash of Unstyled Content) Koruması**:
+     - Sayfa yüklenirken ilk çizim (paint) öncesinde `<head>` içerisindeki erken betik ile tema belirlenip `html.dark` sınıfı anında eklendi; ekran kırpışması engellendi.
+  3. **Arayüz Entegrasyonu & Butonlar**:
+     - Masaüstü üst barında (header action cluster) şık Güneş/Ay ikonu içeren hızlı tema geçiş butonu (`#theme-toggle-btn`).
+     - Mobil açılır menü (drawer) içerisinde kullanıcı dostu tema değiştirici satırı (`#mobile-theme-toggle-btn`).
+  4. **Kapsamlı Tailwind & CSS Koyu Tema Tasarımı**:
+     - `assets/style.css`: Koyu tonlarda sıcak radyal kahverengi/yeşil ışıltılı gradient (`html.dark .hero-warm-pattern`), koyu kart gölgeleri (`html.dark .card-soft-shadow`, `card-soft-hover`).
+     - `index.html`: Hero alanı, profil kartı, metrikler, rezervasyon sihirbazı form elemanları, müfredat kartları, pedagojik yaklaşım, veli yorumları, canlı harita ve SSS akordeonları için `dark:` sınıfları eklendi.
+     - `assets/app.js`: Dinamik olarak render edilen ders kartları (`renderCurriculumCards`), öğrenme modelleri (`renderLearningModes`) ve pedagojik öneri kutusu (`updateRecommendationPreview`) koyu mod sınıflarıyla zenginleştirildi.
+     - `legal/` sayfaları (`kvkk.html`, `gizlilik.html`, `yasal-bilgilendirme.html`): Koyu mod desteği ile güncellendi.
+  5. **Otomatik Birim Testleri (`tests/theme.test.js`)**:
+     - Tema anahtarları, depolama mantığı, sistem teması algılama, öncelik çözümleme, tema uygulama ve toggle mekanizması için 7 yeni test yazıldı. Test sayısı 19'dan 26'ya çıktı (%100 Passed).
+- **Doğrulama**: 26/26 birim testi BAŞARILI, `public/` derlemesi senkronize edildi, Puppeteer ile yerel sunucuda fonksiyonel test doğrulandı.
+- **Etkilenen Dosyalar**: `src/themeManager.js`, `tests/theme.test.js`, `assets/app.js`, `assets/style.css`, `index.html`, `legal/*`, `package.json`, `WORKLOG.md`.

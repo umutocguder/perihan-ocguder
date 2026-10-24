@@ -6,38 +6,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gizlilik Politikası — Perihan Öçgüder</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function() {
+      try {
+        var stored = localStorage.getItem('perihan_theme_preference');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body class="bg-amber-50/40 text-slate-800 antialiased py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-amber-200/60">
-    <div class="mb-6 flex items-center justify-between border-b pb-4">
-      <a href="/" class="text-teal-700 hover:text-teal-900 text-sm font-semibold flex items-center gap-1">
+<body class="bg-amber-50/40 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-amber-200/60 dark:border-slate-800">
+    <div class="mb-6 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+      <a href="/" class="text-teal-700 dark:text-teal-400 hover:text-teal-900 dark:hover:text-teal-300 text-sm font-semibold flex items-center gap-1">
         ← Ana Sayfaya Dön
       </a>
-      <span class="text-xs text-slate-400">Veri Güvenliği</span>
+      <span class="text-xs text-slate-400 dark:text-slate-500">Veri Güvenliği</span>
     </div>
 
-    <h1 class="text-2xl font-bold text-slate-900 mb-4">Gizlilik Politikası</h1>
-    <p class="text-xs text-slate-500 mb-6">Son Güncelleme: 08 Eylül 2026</p>
+    <h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Gizlilik Politikası</h1>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Son Güncelleme: 08 Eylül 2026</p>
 
-    <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+    <div class="space-y-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
       <p>
         Bu gizlilik politikası, <strong>Perihan Öçgüder</strong> kişisel web sitesi üzerinden veli ve öğrencilerden toplanan bilgilerin nasıl korunduğunu açıklar.
       </p>
 
-      <h2 class="text-base font-bold text-slate-900 mt-6">1. Bilgi Toplama ve Kullanımı</h2>
+      <h2 class="text-base font-bold text-slate-900 dark:text-white mt-6">1. Bilgi Toplama ve Kullanımı</h2>
       <p>
         Sitemizde toplanan bilgiler doğrudan veli talebiyle iletilen randevu ve iletişim bilgileridir. Bu bilgiler çocukların gelişim seviyesine uygun ders programı oluşturmak dışında başka hiçbir amaçla kullanılmaz.
       </p>
 
-      <h2 class="text-base font-bold text-slate-900 mt-6">2. Çerezler ve Analitik</h2>
+      <h2 class="text-base font-bold text-slate-900 dark:text-white mt-6">2. Çerezler ve Analitik</h2>
       <p>
         Sitemizde yalnızca sayfa performansını optimize eden zorunlu teknik çerezler kullanılmaktadır. Üçüncü taraf reklam takipçisi bulunmamaktadır.
       </p>
     </div>
 
-    <div class="mt-8 pt-6 border-t border-slate-200 text-xs text-slate-400 flex items-center justify-between">
-      <span>Perihan Öçgüder © 2026.</span>
-      <span class="font-medium text-slate-500">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" class="hover:underline">11Hopem</a></span>
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-400 dark:text-slate-500 flex items-center justify-between">
+      <span>Perihan Öçgüder © 2026. Tüm hakları saklıdır.</span>
+      <span class="font-medium text-slate-500 dark:text-slate-400">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" class="hover:underline">11Hopem</a></span>
     </div>
   </div>
 </body>

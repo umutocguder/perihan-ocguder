@@ -6,45 +6,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KVKK Aydınlatma Metni — Perihan Öçgüder</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+    (function() {
+      try {
+        var stored = localStorage.getItem('perihan_theme_preference');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body class="bg-amber-50/40 text-slate-800 antialiased py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-amber-200/60">
-    <div class="mb-6 flex items-center justify-between border-b pb-4">
-      <a href="/" class="text-teal-700 hover:text-teal-900 text-sm font-semibold flex items-center gap-1">
+<body class="bg-amber-50/40 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-amber-200/60 dark:border-slate-800">
+    <div class="mb-6 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+      <a href="/" class="text-teal-700 dark:text-teal-400 hover:text-teal-900 dark:hover:text-teal-300 text-sm font-semibold flex items-center gap-1">
         ← Ana Sayfaya Dön
       </a>
-      <span class="text-xs text-slate-400">6698 Sayılı KVKK Uyarınca</span>
+      <span class="text-xs text-slate-400 dark:text-slate-500">6698 Sayılı KVKK Uyarınca</span>
     </div>
 
-    <h1 class="text-2xl font-bold text-slate-900 mb-4">Perihan Öçgüder Özel Ders KVKK Aydınlatma Metni</h1>
-    <p class="text-xs text-slate-500 mb-6">Son Güncelleme: 08 Eylül 2026</p>
+    <h1 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Perihan Öçgüder Özel Ders KVKK Aydınlatma Metni</h1>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">Son Güncelleme: 08 Eylül 2026</p>
 
-    <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+    <div class="space-y-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
       <p>
         <strong>Uzman Sınıf Öğretmeni Perihan Öçgüder</strong> olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca veli ve öğrenci kişisel verilerinin korunmasına büyük hassasiyet göstermekteyiz.
       </p>
 
-      <h2 class="text-base font-bold text-slate-900 mt-6">1. Veri Sorumlusu</h2>
+      <h2 class="text-base font-bold text-slate-900 dark:text-white mt-6">1. Veri Sorumlusu</h2>
       <p>
         Eğitimci: <strong>Perihan Öçgüder</strong> (Uzman Sınıf Öğretmeni)<br>
         Adres: Çaybaşı Mah. Baruthane Cad. No: 83/3, Meram / Konya<br>
         İletişim: 0505 537 75 04
       </p>
 
-      <h2 class="text-base font-bold text-slate-900 mt-6">2. İşlenen Veriler ve Amaç</h2>
+      <h2 class="text-base font-bold text-slate-900 dark:text-white mt-6">2. İşlenen Veriler ve Amaç</h2>
       <p>
         Web sitesi rezervasyon formu ve WhatsApp hattı üzerinden paylaştığınız; Öğrenci Adı Soyadı, Sınıf Düzeyi, Veli Adı Soyadı ve İletişim Numarası bilgileri yalnızca özel ders tanışma randevusunun oluşturulması, seviye tespiti yapılması ve eğitim programının planlanması amacıyla işlenir.
       </p>
 
-      <h2 class="text-base font-bold text-slate-900 mt-6">3. Üçüncü Taraflara Aktarım</h2>
+      <h2 class="text-base font-bold text-slate-900 dark:text-white mt-6">3. Üçüncü Taraflara Aktarım</h2>
       <p>
         Kişisel verileriniz kesinlikle üçüncü kişi, kurum veya reklam ağlarıyla paylaşılmaz ve ticari amaçla satılmaz.
       </p>
     </div>
 
-    <div class="mt-8 pt-6 border-t border-slate-200 text-xs text-slate-400 flex items-center justify-between">
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-400 dark:text-slate-500 flex items-center justify-between">
       <span>Perihan Öçgüder © 2026. Tüm hakları saklıdır.</span>
-      <span class="font-medium text-slate-500">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" class="hover:underline">11Hopem</a></span>
+      <span class="font-medium text-slate-500 dark:text-slate-400">Created by <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer" class="hover:underline">11Hopem</a></span>
     </div>
   </div>
 </body>
