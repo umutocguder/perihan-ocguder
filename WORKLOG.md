@@ -161,3 +161,16 @@
      - Tema anahtarları, depolama mantığı, sistem teması algılama, öncelik çözümleme, tema uygulama ve toggle mekanizması için 7 yeni test yazıldı. Test sayısı 19'dan 26'ya çıktı (%100 Passed).
 - **Doğrulama**: 26/26 birim testi BAŞARILI, `public/` derlemesi senkronize edildi, Puppeteer ile yerel sunucuda fonksiyonel test doğrulandı.
 - **Etkilenen Dosyalar**: `src/themeManager.js`, `tests/theme.test.js`, `assets/app.js`, `assets/style.css`, `index.html`, `legal/*`, `package.json`, `WORKLOG.md`.
+
+
+---
+
+## 2026-10-24 18:32 - Üst Bar "Meram, Konya" Dikey Kırılma ve UI Hizalama Düzeltmesi
+- **Görev ve Amaç**: Kullanıcının "Meram, Konya yazan yerde bi ui hatası var düzelt" bildirimi incelendi; üst bildirim çubuğundaki (Top bar `<aside>`) "Meram, Konya" rozetinde çelişkili Tailwind sınıfları (`hidden lg:inline ... flex`) sebebiyle harita iğnesi ikonu ile metnin alt alta kırılması ve bar yüksekliğini 33px'ten 45px'e fırlatarak asimetri yaratması hatası giderildi.
+- **Teknik Kararlar ve Düzeltmeler**:
+  1. `index.html`: `hidden lg:inline flex` çelişkisi `hidden lg:inline-flex items-center gap-1 text-teal-200 shrink-0` olarak düzeltildi. İkon ve metin aynı yatay eksene kitlendi, dikey kırılma tamamen engellendi.
+  2. Ayırıcı mermi noktasına (`•`) `shrink-0` eklenerek daralma önlendi.
+  3. Konum bölümündeki rozet metni (`index.html` L715) genel sitedeki "Meram / Konya" standardıyla eşitlendi.
+  4. Puppeteer ile 1280px, 1024px, 800px ve 375px ekran genişliklerinde test edildi; bar yüksekliğinin 33px'te sabit ve kusursuz hizalandığı doğrulandı.
+- **Doğrulama**: `npm test` 26/26 birim testi BAŞARILI, `npm run build` ile `public/` eşitlendi.
+- **Etkilenen Dosyalar**: `index.html`, `public/index.html`, `WORKLOG.md`.
