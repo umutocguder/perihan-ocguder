@@ -46,7 +46,7 @@
   2. **İş Mantığı & Güvenlik**: XSS girdi temizleme (`sanitizeText`), telefon numarası normalizasyonu (`normalizePhone`), pedagojik frekans önerisi ve WhatsApp ön görüşme metni üretimi (`src/`).
   3. **Otomatik Testler (Madde 8)**: `tests/curriculum.test.js`, `tests/booking.test.js` ve `tests/whatsapp.test.js` (10/10 test %100 başarılı).
   4. **Hukuki Uyum (Madde 11)**: `legal/kvkk.html`, `legal/gizlilik.html` ve `legal/yasal-bilgilendirme.html` hazırlandı.
-  5. **Vercel & Git CI/CD (Madde 10)**: Proje GitHub `umutocguder/perihan-ocguder` private reposuna pushlandı. Vercel'e temiz `https://perihan-ocguder.vercel.app` domaini ile canlıya alındı.
+  5. **Vercel & Git CI/CD (Madde 10)**: Proje GitHub `umutocguder/perihan-ocguder` private reposuna pushlandı. Vercel'e temiz `https://perihan-ocguder.11hopem.com` domaini ile canlıya alındı.
 - **Etkilenen Dosyalar**:
   - [src/curriculumData.js](file:///Users/umut/mycodespaces/perihan-ocguder/src/curriculumData.js)
   - [src/bookingEngine.js](file:///Users/umut/mycodespaces/perihan-ocguder/src/bookingEngine.js)
@@ -62,7 +62,7 @@
   - [legal/yasal-bilgilendirme.html](file:///Users/umut/mycodespaces/perihan-ocguder/legal/yasal-bilgilendirme.html)
 - **Mevcut Durum & Doğrulama**:
   - Otomatik testler: 10/10 test başarılı (`node --test 'tests/**/*.test.js'`).
-  - Canlı Vercel: `https://perihan-ocguder.vercel.app` (HTTP 200 OK, güvenlik başlıkları aktif).
+  - Canlı Vercel: `https://perihan-ocguder.11hopem.com` (HTTP 200 OK, güvenlik başlıkları aktif).
   - GitHub: Senkronize ve CI/CD bağlı.
 - **Sıradaki Adımlar**: Veli referans videoları ve Perihan Hoca'nın sınıf içi materyal fotoğraflarının eklenmesi.
 

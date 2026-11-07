@@ -33,7 +33,7 @@ All source code files must include the mandatory `Created by 11hopem` header:
 - Runner: `node --test 'tests/**/*.test.js'`.
 
 ### Rule D: Vercel Clean Domain & Auto Git CI/CD (Rule 10)
-- Clean production domain: `perihan-ocguder.vercel.app`.
+- Clean production domain: `perihan-ocguder.11hopem.com`.
 - Connected to GitHub `main` branch with auto deployment on commit.
 
 ### Rule E: Security & Legal Compliance (Rule 11)

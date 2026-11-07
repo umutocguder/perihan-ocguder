@@ -3,7 +3,7 @@
 31 yılı aşkın sınıf öğretmenliği tecrübesiyle; 1, 2, 3 ve 4. sınıf öğrencilerine sağlam temeller kazandıran, okuma-yazma güçlüklerini aşan ve yeni nesil matematikte başarıyı artıran profesyonel eğitim web sitesi.
 
 ## 🌐 Canlı Sistem Bilgileri
-- **Canlı Adres:** [https://perihan-ocguder.vercel.app](https://perihan-ocguder.vercel.app)
+- **Canlı Adres:** [https://perihan-ocguder.11hopem.com](https://perihan-ocguder.11hopem.com)
 - **Eğitimci:** Perihan Öçgüder (Uzman Sınıf Öğretmeni)
 - **Deneyim:** 31+ Yıl
 - **GitHub Reposu:** [umutocguder/perihan-ocguder](https://github.com/umutocguder/perihan-ocguder) (Private)
