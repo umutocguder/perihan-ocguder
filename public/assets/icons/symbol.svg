@@ -1,0 +1,10 @@
+<!-- Created by 11Hopem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="symbol-title">
+  <title id="symbol-title">Perihan Öçgüder Symbol</title>
+  <g id="symbol">
+    <!-- Sculpted geometric P with soft inner spine fillet and open-page channel -->
+    <path fill="#0F766E" d="M 46 54 A 22 22 0 0 1 68 32 H 142 A 68 68 0 0 1 142 168 H 116 A 18 18 0 0 1 116 132 H 142 A 32 32 0 0 0 142 68 H 90 A 8 8 0 0 0 82 76 V 206 A 18 18 0 0 1 46 206 Z"/>
+    <!-- Warm amber sunlit orb optically centered in the P counter -->
+    <circle cx="134" cy="100" r="19" fill="#D97706"/>
+  </g>
+</svg>

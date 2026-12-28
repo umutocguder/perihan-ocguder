@@ -1,35 +1,28 @@
 <!-- Created by 11Hopem -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" width="450" height="100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 112" width="540" height="112" role="img" aria-labelledby="lockup-title">
+  <title id="lockup-title">Perihan Öçgüder — Uzman Sınıf Öğretmeni</title>
   <defs>
-    <linearGradient id="teacherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F766E"/>
-      <stop offset="100%" stop-color="#0D9488"/>
-    </linearGradient>
-    <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#D97706"/>
+    <linearGradient id="poTileLockup" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#115E59"/>
     </linearGradient>
   </defs>
 
-  <!-- Open Book & Star Icon -->
-  <g transform="translate(10, 15)">
-    <!-- Book Wings -->
-    <path d="M 40 55 C 28 48 12 48 5 52 L 5 22 C 12 18 28 18 40 25 Z" fill="url(#teacherGrad)"/>
-    <path d="M 40 55 C 52 48 68 48 75 52 L 75 22 C 68 18 52 18 40 25 Z" fill="#14B8A6"/>
-    <!-- Center Spine -->
-    <line x1="40" y1="23" x2="40" y2="58" stroke="#0F766E" stroke-width="3"/>
-    <!-- Radiant Star Above -->
-    <path d="M 40 4 L 43 12 L 51 13 L 45 18 L 47 26 L 40 22 L 33 26 L 35 18 L 29 13 L 37 12 Z" fill="url(#goldStar)"/>
+  <!-- Emblem Mark -->
+  <g id="symbol" transform="translate(8, 8) scale(0.375)">
+    <rect width="256" height="256" rx="60" fill="url(#poTileLockup)"/>
+    <path fill="#FFFFFF" d="M 60 62 A 18 18 0 0 1 78 44 H 144 A 60 60 0 0 1 144 164 H 120 A 15 15 0 0 1 120 134 H 144 A 30 30 0 0 0 144 74 H 97 A 7 7 0 0 0 90 81 V 197 A 15 15 0 0 1 60 197 Z"/>
+    <circle cx="137" cy="104" r="17" fill="#F59E0B"/>
   </g>
 
-  <!-- Text -->
-  <text x="100" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" fill="#0F766E" letter-spacing="-0.5">
-    PERİHAN ÖÇGÜDER
-  </text>
-  <text x="100" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#D97706" letter-spacing="1.5">
-    UZMAN SINIF ÖĞRETMENİ
-  </text>
-  <text x="310" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#64748B">
-    • 31 Yılı Aşkın Tecrübe
-  </text>
+  <!-- Wordmark -->
+  <g id="wordmark">
+    <text x="124" y="54" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="900" letter-spacing="-0.4">
+      <tspan fill="#134E4A">PERİHAN</tspan><tspan dx="10" fill="#D97706" font-weight="800">ÖÇGÜDER</tspan>
+    </text>
+    <text x="125" y="80" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#64748B" letter-spacing="1.5">
+      UZMAN SINIF ÖĞRETMENİ · 31+ YIL
+    </text>
+  </g>
 </svg>
