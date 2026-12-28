@@ -1,0 +1,17 @@
+<!-- Created by 11Hopem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Perihan Öçgüder Logo</title>
+  <defs>
+    <linearGradient id="poTile" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+  </defs>
+  <!-- Modern squircle container -->
+  <rect width="256" height="256" rx="60" fill="url(#poTile)"/>
+  <!-- Sculpted geometric P with open-page channel (optically centered) -->
+  <path fill="#FFFFFF" d="M 60 62 A 18 18 0 0 1 78 44 H 144 A 60 60 0 0 1 144 164 H 120 A 15 15 0 0 1 120 134 H 144 A 30 30 0 0 0 144 74 H 97 A 7 7 0 0 0 90 81 V 197 A 15 15 0 0 1 60 197 Z"/>
+  <!-- Warm amber sunlit orb inside counter -->
+  <circle cx="137" cy="104" r="17" fill="#F59E0B"/>
+</svg>
