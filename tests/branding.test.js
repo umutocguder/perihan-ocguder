@@ -9,9 +9,16 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
 const REQUIRED_BRAND_FILES = [
+  'logo.svg',
   'favicon.svg',
   'favicon.ico',
+  'favicon-16x16.png',
+  'favicon-32x32.png',
+  'favicon-96x96.png',
   'apple-touch-icon.png',
+  'web-app-manifest-192x192.png',
+  'web-app-manifest-512x512.png',
+  'og-image.png',
   'site.webmanifest',
   'assets/icons/favicon.svg',
   'assets/icons/symbol.svg',

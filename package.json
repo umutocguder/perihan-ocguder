@@ -12,7 +12,7 @@
     "backup": "node scripts/backupTeacherData.js",
     "prebuild": "node scripts/backupTeacherData.js",
     "pretest": "node scripts/backupTeacherData.js",
-    "build": "mkdir -p public && cp -r index.html assets legal src favicon.svg favicon.ico apple-touch-icon.png site.webmanifest public/ && cp favicon.svg public/logo.svg",
+    "build": "mkdir -p public && cp -r index.html assets legal src logo.svg favicon.svg favicon.ico favicon-16x16.png favicon-32x32.png favicon-96x96.png apple-touch-icon.png web-app-manifest-192x192.png web-app-manifest-512x512.png og-image.png site.webmanifest public/",
     "test": "node --test tests/*.test.js"
   },
   "keywords": [
